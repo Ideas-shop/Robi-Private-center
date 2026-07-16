@@ -1,0 +1,140 @@
+/* ==========================================================================
+   রবি প্রাইভেট সেন্টার — Footer Stylesheet (shared across every page)
+   Include this file + footer.html markup on every page after style.css
+   ========================================================================== */
+
+.site-footer {
+  background: var(--ink-soft, #17171a);
+  color: #cfcac2;
+  padding-top: 60px;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 40px;
+  padding-bottom: 46px;
+  border-bottom: 1px solid rgba(251, 249, 246, 0.08);
+}
+
+.footer-brand {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.footer-brand img {
+  width: 44px;
+  height: 44px;
+}
+
+.footer-brand .name {
+  font-family: var(--font-display, sans-serif);
+  color: #fbf9f6;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.footer-brand p {
+  font-size: 13.5px;
+  color: #a8a39a;
+  margin-top: 8px;
+  line-height: 1.7;
+  max-width: 260px;
+}
+
+.footer-col h4 {
+  color: #fbf9f6;
+  font-size: 15px;
+  margin-bottom: 18px;
+  font-weight: 700;
+}
+
+.footer-col ul li {
+  margin-bottom: 11px;
+}
+
+.footer-col ul li a {
+  font-size: 14px;
+  color: #b8b3ab;
+  transition: color 0.2s, padding-left 0.2s;
+}
+
+.footer-col ul li a:hover {
+  color: var(--gold-soft, #f6c877);
+  padding-left: 4px;
+}
+
+.footer-contact li {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  color: #b8b3ab;
+  margin-bottom: 14px;
+  align-items: flex-start;
+}
+
+.footer-contact li .ico {
+  color: var(--sun-red, #d91e1e);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.footer-social {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.footer-social a {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(251, 249, 246, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #cfcac2;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.footer-social a:hover {
+  background: var(--sun-red, #d91e1e);
+  color: #fbf9f6;
+  transform: translateY(-3px);
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  font-size: 13px;
+  color: #857f76;
+}
+
+.footer-bottom a {
+  color: #a8a39a;
+}
+
+.footer-bottom a:hover {
+  color: var(--gold-soft, #f6c877);
+}
+
+@media (max-width: 900px) {
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}

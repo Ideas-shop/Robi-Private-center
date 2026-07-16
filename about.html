@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>আমাদের সম্পর্কে | রবি প্রাইভেট সেন্টার</title>
+<meta name="description" content="রবি প্রাইভেট সেন্টার, কুষ্টিয়া — আমাদের লক্ষ্য, ইতিহাস ও পরিচিতি।" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<!-- সাইটের মূল CSS (সব পেজ শেয়ার করে) -->
+<link rel="stylesheet" href="style.css" />
+<!-- ফুটারের জন্য আলাদা CSS (সব পেজ শেয়ার করে) -->
+<link rel="stylesheet" href="footer.css" />
+
+<!-- এই পেজের নিজস্ব CSS (শুধু About পেজের জন্য) -->
+<style>
+  .page-hero {
+    background: radial-gradient(ellipse at 78% 30%, #241a0f 0%, var(--ink) 55%, var(--ink) 100%);
+    padding: 64px 0 54px;
+    text-align: center;
+  }
+
+  .page-hero .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold-soft);
+    font-weight: 600;
+    font-size: 13.5px;
+    letter-spacing: 0.05em;
+    margin-bottom: 14px;
+  }
+
+  .page-hero .eyebrow::before,
+  .page-hero .eyebrow::after {
+    content: "";
+    width: 20px;
+    height: 2px;
+    background: var(--gold-soft);
+  }
+
+  .page-hero h1 {
+    font-family: var(--font-display);
+    color: var(--paper);
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+  }
+
+  .page-hero p {
+    color: #cfcac2;
+    max-width: 560px;
+    margin: 14px auto 0;
+    font-size: 15.5px;
+  }
+
+  /* ---- Intro (story + image) ---- */
+  .about-intro {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .about-intro .art {
+    background: linear-gradient(150deg, var(--sun-red), var(--gold));
+    border-radius: var(--radius);
+    aspect-ratio: 4 / 3.2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-intro .art svg {
+    width: 46%;
+    opacity: 0.95;
+  }
+
+  .about-intro .art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.25), transparent 55%);
+  }
+
+  .about-intro .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--sun-red);
+    font-weight: 700;
+    font-size: 13.5px;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+
+  .about-intro .eyebrow::before {
+    content: "";
+    width: 20px;
+    height: 2px;
+    background: var(--sun-red);
+  }
+
+  .about-intro h2 {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 3vw, 32px);
+    color: var(--charcoal);
+    margin-bottom: 16px;
+  }
+
+  .about-intro p {
+    color: var(--muted);
+    font-size: 15.5px;
+    margin-bottom: 14px;
+  }
+
+  /* ---- Mission / Vision cards ---- */
+  .mv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 26px;
+  }
+
+  .mv-card {
+    background: var(--paper);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  }
+
+  .mv-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 34px rgba(20, 15, 10, 0.1);
+    border-color: rgba(217, 30, 30, 0.25);
+  }
+
+  .mv-card .icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--sun-red), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--paper);
+    margin-bottom: 18px;
+  }
+
+  .mv-card .icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .mv-card h3 {
+    font-family: var(--font-display);
+    font-size: 19px;
+    margin-bottom: 10px;
+    color: var(--charcoal);
+  }
+
+  .mv-card p {
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+
+  /* ---- Why choose us (timeline-style features) ---- */
+  .why-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  .why-item {
+    display: flex;
+    gap: 16px;
+    background: rgba(251, 249, 246, 0.05);
+    border: 1px solid rgba(251, 249, 246, 0.08);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+
+  .why-item .num {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--gold-soft);
+    flex-shrink: 0;
+  }
+
+  .why-item h4 {
+    font-size: 16px;
+    color: var(--paper);
+    margin-bottom: 6px;
+    font-family: var(--font-display);
+  }
+
+  .why-item p {
+    font-size: 13.8px;
+    color: #b8b3ab;
+  }
+
+  @media (max-width: 800px) {
+    .about-intro {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-social">
+      <a href="#" aria-label="Facebook">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>
+      </a>
+      <a href="#" aria-label="YouTube">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.6-.5-5.3a3 3 0 0 0-2.1-2.1C18.6 4 12 4 12 4s-6.6 0-8.4.6A3 3 0 0 0 1.5 6.7C1 8.4 1 12 1 12s0 3.6.5 5.3a3 3 0 0 0 2.1 2.1C5.4 20 12 20 12 20s6.6 0 8.4-.6a3 3 0 0 0 2.1-2.1c.5-1.7.5-5.3.5-5.3ZM9.8 15.5v-7l6 3.5-6 3.5Z"/></svg>
+      </a>
+      <a href="#" aria-label="Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.7 0 3.1 0 4.1.1 1.1 0 1.8.2 2.5.5a5 5 0 0 1 1.8 1.2 5 5 0 0 1 1.2 1.8c.3.7.5 1.4.5 2.5.1 1 .1 1.4.1 4.1s0 3.1-.1 4.1c0 1.1-.2 1.8-.5 2.5a5 5 0 0 1-1.2 1.8 5 5 0 0 1-1.8 1.2c-.7.3-1.4.5-2.5.5-1 .1-1.4.1-4.1.1s-3.1 0-4.1-.1c-1.1 0-1.8-.2-2.5-.5a5 5 0 0 1-1.8-1.2 5 5 0 0 1-1.2-1.8c-.3-.7-.5-1.4-.5-2.5C2 15.1 2 14.7 2 12s0-3.1.1-4.1c0-1.1.2-1.8.5-2.5a5 5 0 0 1 1.2-1.8A5 5 0 0 1 5.6 2.6c.7-.3 1.4-.5 2.5-.5C9.1 2 9.5 2 12 2Zm0 1.8c-2.6 0-3 0-4 .1-.9 0-1.4.2-1.7.3a3 3 0 0 0-1.1.7 3 3 0 0 0-.7 1.1c-.2.3-.3.8-.3 1.7-.1 1-.1 1.4-.1 4s0 3 .1 4c0 .9.2 1.4.3 1.7a3 3 0 0 0 .7 1.1 3 3 0 0 0 1.1.7c.3.2.8.3 1.7.3 1 .1 1.4.1 4 .1s3 0 4-.1c.9 0 1.4-.2 1.7-.3a3 3 0 0 0 1.1-.7 3 3 0 0 0 .7-1.1c.2-.3.3-.8.3-1.7.1-1 .1-1.4.1-4s0-3-.1-4c0-.9-.2-1.4-.3-1.7a3 3 0 0 0-.7-1.1 3 3 0 0 0-1.1-.7c-.3-.2-.8-.3-1.7-.3-1-.1-1.4-.1-4-.1Zm0 3.5a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4Zm0 1.8a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.8Zm5-2a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0Z"/></svg>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <a class="hotline" href="tel:+8801700000000">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.4a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.2 1L6.6 10.8Z"/></svg>
+        হটলাইন: ০১৭০০-০০০০০০
+      </a>
+      <a class="admission-link" href="home.html#admission">ভর্তি চলছে</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar">
+  <div class="container">
+    <a class="brand" href="home.html">
+      <img class="brand-mark" src="logo.png" alt="রবি প্রাইভেট সেন্টার লোগো" />
+      <div class="brand-text">
+        <div class="name">রবি প্রাইভেট সেন্টার</div>
+        <div class="tagline">কুষ্টিয়া</div>
+      </div>
+    </a>
+
+    <nav class="nav-links">
+      <a href="home.html">হোম</a>
+      <a href="about.html" class="active">আমাদের সম্পর্কে</a>
+      <a href="teachers.html">শিক্ষক</a>
+    </nav>
+
+    <button class="nav-toggle" aria-label="মেনু খুলুন">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ================= PAGE HERO ================= -->
+<section class="page-hero">
+  <div class="container">
+    <div class="eyebrow">আমাদের পরিচিতি</div>
+    <h1>আমাদের সম্পর্কে</h1>
+    <p>কুষ্টিয়ার শিক্ষার্থীদের স্বপ্ন পূরণের যাত্রায় বিশ্বস্ত সঙ্গী — রবি প্রাইভেট সেন্টার।</p>
+  </div>
+</section>
+
+<!-- ================= INTRO ================= -->
+<section class="section">
+  <div class="container">
+    <div class="about-intro">
+      <div>
+        <div class="eyebrow">আমাদের গল্প</div>
+        <h2>শিক্ষার আলো ছড়িয়ে দেওয়াই আমাদের লক্ষ্য</h2>
+        <p>রবি প্রাইভেট সেন্টার কুষ্টিয়ায় প্রতিষ্ঠিত হয়েছে একটি সুনির্দিষ্ট লক্ষ্য নিয়ে — প্রতিটি শিক্ষার্থীর মেধা ও সম্ভাবনাকে সঠিকভাবে বিকশিত করা।</p>
+        <p>SSC, HSC ও বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি — এই তিন ধাপেই আমরা অভিজ্ঞ শিক্ষকমণ্ডলীর মাধ্যমে মানসম্পন্ন ও পরিকল্পিত পাঠদান নিশ্চিত করি, যাতে প্রতিটি শিক্ষার্থী আত্মবিশ্বাসের সাথে নিজের লক্ষ্যে পৌঁছাতে পারে।</p>
+      </div>
+      <div class="art">
+        <svg viewBox="0 0 24 24" fill="#fbf9f6"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3Zm0 8.2L4.3 7 12 2.8 19.7 7 12 11.2ZM5 13.2v4.4c0 1.5 3.1 3.4 7 3.4s7-1.9 7-3.4v-4.4l-7 3.8-7-3.8Z"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MISSION / VISION ================= -->
+<section class="section section-dim">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">লক্ষ্য ও উদ্দেশ্য</div>
+      <h2>আমরা যা বিশ্বাস করি</h2>
+      <p>প্রতিটি শিক্ষার্থীর সাফল্যই আমাদের প্রকৃত অর্জন</p>
+    </div>
+
+    <div class="mv-grid">
+      <div class="mv-card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 2 7l10 5 10-5-10-5Zm0 8.5L4.5 7 12 3.5 19.5 7 12 10.5ZM4 9.2v5.3c0 2 3.6 3.9 8 3.9s8-1.9 8-3.9V9.2l-8 4-8-4Z"/></svg>
+        </div>
+        <h3>আমাদের লক্ষ্য (Mission)</h3>
+        <p>প্রতিটি শিক্ষার্থীকে মানসম্পন্ন শিক্ষা প্রদান করে তাদের একাডেমিক ও ব্যক্তিগত জীবনে সাফল্য অর্জনে সহায়তা করা।</p>
+      </div>
+
+      <div class="mv-card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg>
+        </div>
+        <h3>আমাদের দৃষ্টিভঙ্গি (Vision)</h3>
+        <p>কুষ্টিয়ার সবচেয়ে বিশ্বস্ত ও ফলাফলভিত্তিক কোচিং সেন্টার হিসেবে প্রতিষ্ঠিত হওয়া, যেখানে প্রতিটি শিক্ষার্থী নিজের সেরাটা দিতে পারে।</p>
+      </div>
+
+      <div class="mv-card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5.2 3.4 9.9 8 11 4.6-1.1 8-5.8 8-11V5l-8-3Zm0 9.99h7c-.5 3.6-3 6.7-7 7.9V12H5V6.3l7-2.6v8.29Z"/></svg>
+        </div>
+        <h3>আমাদের মূল্যবোধ (Values)</h3>
+        <p>সততা, নিষ্ঠা ও শৃঙ্খলার মাধ্যমে শিক্ষার্থীদের সঠিক পথে পরিচালিত করা এবং তাদের প্রতিটি প্রচেষ্টাকে গুরুত্ব দেওয়া।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY CHOOSE US ================= -->
+<section class="section success">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">কেন আমরা</div>
+      <h2>কেন রবি প্রাইভেট সেন্টার বেছে নেবেন</h2>
+      <p>যেসব কারণে অভিভাবক ও শিক্ষার্থীরা আমাদের ওপর আস্থা রাখেন</p>
+    </div>
+
+    <div class="why-list">
+      <div class="why-item">
+        <div class="num">০১</div>
+        <div>
+          <h4>অভিজ্ঞ শিক্ষকমণ্ডলী</h4>
+          <p>প্রতিটি বিষয়ে বিশেষায়িত ও অভিজ্ঞ শিক্ষকদের সরাসরি তত্ত্বাবধান।</p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="num">০২</div>
+        <div>
+          <h4>নিয়মিত মূল্যায়ন</h4>
+          <p>নিয়মিত মডেল টেস্ট ও পরীক্ষার মাধ্যমে অগ্রগতি পর্যবেক্ষণ।</p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="num">০৩</div>
+        <div>
+          <h4>ছোট ব্যাচ, ব্যক্তিগত মনোযোগ</h4>
+          <p>সীমিত শিক্ষার্থী সংখ্যার ব্যাচে প্রতিটি শিক্ষার্থীর প্রতি বাড়তি যত্ন।</p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="num">০৪</div>
+        <div>
+          <h4>প্রমাণিত ফলাফল</h4>
+          <p>বছরের পর বছর ধরে দেশসেরা প্রতিষ্ঠানে শিক্ষার্থী ভর্তির ধারাবাহিক সাফল্য।</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="logo.png" alt="রবি প্রাইভেট সেন্টার" />
+        <div>
+          <div class="name">রবি প্রাইভেট সেন্টার</div>
+          <p>কুষ্টিয়ার একটি বিশ্বস্ত কোচিং সেন্টার — SSC, HSC ও ভর্তি প্রস্তুতিতে অভিজ্ঞ শিক্ষকমণ্ডলীর তত্ত্বাবধান।</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23 12s0-3.6-.5-5.3a3 3 0 0 0-2.1-2.1C18.6 4 12 4 12 4s-6.6 0-8.4.6A3 3 0 0 0 1.5 6.7C1 8.4 1 12 1 12s0 3.6.5 5.3a3 3 0 0 0 2.1 2.1C5.4 20 12 20 12 20s6.6 0 8.4-.6a3 3 0 0 0 2.1-2.1c.5-1.7.5-5.3.5-5.3ZM9.8 15.5v-7l6 3.5-6 3.5Z"/></svg></a>
+            <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.7 0 3.1 0 4.1.1 1.1 0 1.8.2 2.5.5a5 5 0 0 1 1.8 1.2 5 5 0 0 1 1.2 1.8c.3.7.5 1.4.5 2.5.1 1 .1 1.4.1 4.1s0 3.1-.1 4.1c0 1.1-.2 1.8-.5 2.5a5 5 0 0 1-1.2 1.8 5 5 0 0 1-1.8 1.2c-.7.3-1.4.5-2.5.5-1 .1-1.4.1-4.1.1s-3.1 0-4.1-.1c-1.1 0-1.8-.2-2.5-.5a5 5 0 0 1-1.8-1.2 5 5 0 0 1-1.2-1.8c-.3-.7-.5-1.4-.5-2.5C2 15.1 2 14.7 2 12s0-3.1.1-4.1c0-1.1.2-1.8.5-2.5a5 5 0 0 1 1.2-1.8A5 5 0 0 1 5.6 2.6c.7-.3 1.4-.5 2.5-.5C9.1 2 9.5 2 12 2Z"/></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>দ্রুত লিংক</h4>
+        <ul>
+          <li><a href="home.html">হোম</a></li>
+          <li><a href="about.html">আমাদের সম্পর্কে</a></li>
+          <li><a href="teachers.html">শিক্ষক</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>আরও দেখুন</h4>
+        <ul>
+          <li><a href="home.html#programs">প্রোগ্রামসমূহ</a></li>
+          <li><a href="home.html#success">সাফল্য</a></li>
+          <li><a href="home.html#admission">ভর্তি ফরম</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>যোগাযোগ</h4>
+        <ul class="footer-contact">
+          <li><span class="ico">📍</span> কুষ্টিয়া, বাংলাদেশ</li>
+          <li><span class="ico">📞</span> ০১৭০০-০০০০০০</li>
+          <li><span class="ico">✉️</span> info@robicoaching.com</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© ২০২৬ রবি প্রাইভেট সেন্টার, কুষ্টিয়া। সর্বস্বত্ব সংরক্ষিত।</span>
+      <span>তৈরি করেছেন <a href="#">MD NABIL</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
